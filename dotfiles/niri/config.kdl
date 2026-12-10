@@ -1,0 +1,19 @@
+// Niri configuration entry point (KDL)
+// Modular includes — Niri live-reloads any included file on save.
+
+include "monitor.kdl"
+include "input.kdl"
+include "layout.kdl"
+include "rules.kdl"
+include "binds.kdl"
+
+prefer-no-csd
+
+screenshot-path null
+
+workspace "scratch"
+
+// Start bar, notification daemon, and solid background once here (no duplicate systemd units)
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+spawn-at-startup "swaybg" "-c" "#1a1b26"

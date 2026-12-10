@@ -1,0 +1,20 @@
+// Window rules
+
+// Open common floating utility/browser Picture-in-Picture windows as floating
+window-rule {
+    match title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Example: make nwg-displays float nicely
+window-rule {
+    match app-id="^nwg-displays$"
+    open-floating true
+}
+
+// Scratchpad: any app launched with --class scratchpad lands here floating
+window-rule {
+    match app-id="^scratchpad$"
+    open-on-workspace "scratch"
+    open-floating true
+}
