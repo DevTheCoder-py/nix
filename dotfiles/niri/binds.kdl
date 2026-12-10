@@ -4,7 +4,7 @@ binds {
     // Core apps
     Mod+Return { spawn "kitty"; }
     Mod+Shift+Return { spawn "kitty" "--class" "scratchpad"; }
-    Mod+D { spawn "fuzzel"; }
+    Mod+Space { spawn "fuzzel"; }
     Mod+V { spawn-sh r#"sel=$(cliphist list | fuzzel --dmenu --with-nth 2) && [ -n "$sel" ] && printf '%s\n' "$sel" | cliphist decode | wl-copy"#; }
     Mod+Q { close-window; }
     Mod+Shift+E { quit; }
@@ -42,6 +42,7 @@ binds {
     Mod+F { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
     Mod+C { center-column; }
+    Mod+W { toggle-window-floating; }
 
     // Workspaces
     // Scratchpad: toggles focus to/from the named "scratch" workspace.
