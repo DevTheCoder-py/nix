@@ -2,7 +2,7 @@
 
 binds {
     // Core apps
-    Mod+Return { spawn "kitty"; }
+    Mod+T { spawn "kitty"; }
     Mod+Shift+Return { spawn "kitty" "--class" "scratchpad"; }
     Mod+Space { spawn "fuzzel"; }
     Mod+V { spawn-sh r#"sel=$(cliphist list | fuzzel --dmenu --with-nth 2) && [ -n "$sel" ] && printf '%s\n' "$sel" | cliphist decode | wl-copy"#; }
@@ -39,8 +39,8 @@ binds {
 
     // Sizing & layout
     Mod+R { switch-preset-column-width; }
-    Mod+F { maximize-column; }
-    Mod+Shift+F { fullscreen-window; }
+    Mod+F { fullscreen-window; }
+    Mod+Shift+F { maximize-column; }
     Mod+C { center-column; }
     Mod+W { toggle-window-floating; }
 
