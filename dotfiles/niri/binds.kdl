@@ -8,6 +8,8 @@ binds {
     Mod+V { spawn-sh r#"sel=$(cliphist list | fuzzel --dmenu --with-nth 2) && [ -n "$sel" ] && printf '%s\n' "$sel" | cliphist decode | wl-copy"#; }
     Mod+Q { close-window; }
     Mod+Shift+E { quit; }
+    Mod+Shift+R { reload-config; }
+    Mod+Escape { spawn "swaylock" "-f"; }
 
     // Screenshots (clipboard-only via screenshot-path null)
     Mod+Shift+S { screenshot; }
