@@ -105,6 +105,17 @@
   };
 
   # ---------------------------------------------------------------------------
+  # Power Management & Backlight
+  # ---------------------------------------------------------------------------
+  services.upower.enable = true;
+  services.power-profiles-daemon.enable = true;
+
+  # Allow the video group to adjust backlight brightness via brightnessctl.
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="backlight", RUN+="${pkgs.coreutils}/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="${pkgs.coreutils}/bin/chmod g+w /sys/class/backlight/%k/brightness"
+  '';
+
+  # ---------------------------------------------------------------------------
   # Gaming
   # ---------------------------------------------------------------------------
   programs.steam.enable = true;
@@ -134,11 +145,14 @@
   # ---------------------------------------------------------------------------
   # Greeter & Wayland Compositors
   # ---------------------------------------------------------------------------
+  # Allow swaylock to authenticate through PAM.
+  security.pam.services.swaylock = { };
+
   services.greetd = {
     enable = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri-session";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions /run/current-system/sw/share/wayland-sessions";
         user = "greeter";
       };
     };
@@ -147,8 +161,19 @@
   # Built-in Niri module (also configures xdg-desktop-portal-gnome/gtk, polkit, gnome-keyring)
   programs.niri.enable = true;
 
-  # Minimal fallback session
-  programs.sway.enable = true;
+  # Minimal fallback session. Trim `grim` from the module's default
+  # extraPackages; screenshots are handled natively by Niri.
+  programs.sway = {
+    enable = true;
+    extraPackages = with pkgs; [
+      brightnessctl
+      foot
+      pulseaudio
+      swayidle
+      swaylock
+      wmenu
+    ];
+  };
 
   # Polkit authentication agent for GUI privilege prompts under Niri/Sway
   systemd.user.services.polkit-gnome-authentication-agent-1 = {

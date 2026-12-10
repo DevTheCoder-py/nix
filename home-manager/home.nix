@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   username,
   ...
@@ -7,6 +8,19 @@
 let
   dotfilesDir = "/home/${username}/nixos-config/dotfiles";
   mkDotfile = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${path}";
+
+  # Niri has no native scratchpad. Toggle focus to/from the named "scratch"
+  # workspace, returning to the previous workspace when already there.
+  niri-scratchpad = pkgs.writeShellScriptBin "niri-scratchpad" ''
+    export PATH="${lib.makeBinPath [ pkgs.jq pkgs.niri ]}:$PATH"
+
+    focused=$(niri msg --json workspaces | jq -r '.[] | select(.is_focused) | .name // ""')
+    if [ "$focused" = "scratch" ]; then
+      exec niri msg action focus-workspace-previous
+    else
+      exec niri msg action focus-workspace "scratch"
+    fi
+  '';
 in
 {
   home.username = username;
@@ -53,6 +67,7 @@ in
     wl-clipboard
     brightnessctl
     playerctl
+    niri-scratchpad
 
     # Fonts
     nerd-fonts.jetbrains-mono
@@ -71,6 +86,66 @@ in
   services.wl-clip-persist = {
     enable = true;
     clipboardType = "regular";
+  };
+
+  # ---------------------------------------------------------------------------
+  # Idle, Lock & Power
+  # ---------------------------------------------------------------------------
+  services.swayidle = {
+    enable = true;
+    events = {
+      before-sleep = "${pkgs.swaylock}/bin/swaylock -f";
+      lock = "${pkgs.swaylock}/bin/swaylock -f";
+    };
+    timeouts = [
+      {
+        timeout = 300;
+        command = "${pkgs.swaylock}/bin/swaylock -f";
+      }
+      {
+        timeout = 600;
+        command = "${pkgs.niri}/bin/niri msg action power-off-monitors";
+        resumeCommand = "${pkgs.niri}/bin/niri msg action power-on-monitors";
+      }
+    ];
+  };
+
+  programs.swaylock = {
+    enable = true;
+    settings = {
+      # Tokyo Night lock screen
+      color = "1a1b26";
+      inside-color = "1a1b26cc";
+      inside-ver-color = "1a1b26cc";
+      inside-wrong-color = "1a1b26cc";
+      inside-clear-color = "1a1b26cc";
+      inside-caps-lock-color = "1a1b26cc";
+      ring-color = "414868";
+      ring-ver-color = "7aa2f7";
+      ring-wrong-color = "f7768e";
+      ring-clear-color = "414868";
+      ring-caps-lock-color = "e0af68";
+      line-color = "414868";
+      line-ver-color = "7aa2f7";
+      line-wrong-color = "f7768e";
+      line-clear-color = "414868";
+      line-caps-lock-color = "e0af68";
+      text-color = "c0caf5";
+      text-ver-color = "7aa2f7";
+      text-wrong-color = "f7768e";
+      text-clear-color = "c0caf5";
+      text-caps-lock-color = "e0af68";
+      separator-color = "414868";
+      key-hl-color = "7aa2f7";
+      bs-hl-color = "f7768e";
+      caps-lock-key-hl-color = "e0af68";
+      caps-lock-bs-hl-color = "f7768e";
+      font = "JetBrainsMono Nerd Font";
+      font-size = 24;
+      indicator-radius = 100;
+      indicator-thickness = 7;
+      show-failed-attempts = true;
+    };
   };
 
   # ---------------------------------------------------------------------------

@@ -11,6 +11,13 @@ prefer-no-csd
 
 screenshot-path null
 
+// Static named workspaces keep index binds predictable: Mod+1 is the primary
+// workspace at boot, and "scratch" is declared last (index 6).
+workspace "1"
+workspace "2"
+workspace "3"
+workspace "4"
+workspace "5"
 workspace "scratch"
 
 // Start bar, notification daemon, and solid background once here (no duplicate systemd units)

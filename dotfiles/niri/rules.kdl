@@ -12,7 +12,8 @@ window-rule {
     open-floating true
 }
 
-// Scratchpad: any app launched with --class scratchpad lands here floating
+// Scratchpad: launch with Mod+Shift+Return (`kitty --class scratchpad`);
+// the window lands floating on the named "scratch" workspace.
 window-rule {
     match app-id="^scratchpad$"
     open-on-workspace "scratch"
