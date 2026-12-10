@@ -60,6 +60,14 @@
   console.keyMap = "us";
 
   # ---------------------------------------------------------------------------
+  # Bluetooth & Desktop Integration
+  # ---------------------------------------------------------------------------
+  hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
+  services.gvfs.enable = true;
+  programs.nm-applet.enable = true;
+
+  # ---------------------------------------------------------------------------
   # User Account & Shell
   # ---------------------------------------------------------------------------
   programs.fish.enable = true;
@@ -120,6 +128,7 @@
   # ---------------------------------------------------------------------------
   programs.steam.enable = true;
   programs.gamemode.enable = true;
+  programs.gamescope.enable = true;
   services.udev.packages = [ pkgs.game-devices-udev-rules ];
 
   # ---------------------------------------------------------------------------

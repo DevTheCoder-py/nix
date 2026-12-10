@@ -81,6 +81,36 @@ in
     # Browser
     firefox
 
+    # File manager
+    nautilus
+    ranger
+
+    # Media & documents
+    mpv
+    imv
+
+    # System & desktop utilities
+    pavucontrol
+    satty
+
+    # Development
+    lazygit
+    fzf
+    bat
+    eza
+
+    # Archives
+    zip
+    unzip
+    p7zip
+
+    # Gaming
+    mangohud
+    protonup-qt
+
+    # Communication
+    vesktop
+
     # Fonts
     nerd-fonts.jetbrains-mono
     noto-fonts
@@ -193,6 +223,14 @@ in
     size = 24;
     gtk.enable = true;
     x11.enable = true;
+  };
+
+  # ---------------------------------------------------------------------------
+  # Default Applications
+  # ---------------------------------------------------------------------------
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
   };
 
   # ---------------------------------------------------------------------------
