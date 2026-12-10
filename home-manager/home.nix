@@ -83,7 +83,7 @@ in
 
     # File manager
     nautilus
-    ranger
+    yazi
 
     # Media & documents
     mpv
