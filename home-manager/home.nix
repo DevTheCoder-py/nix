@@ -107,6 +107,9 @@ in
     # Gaming
     mangohud
     protonup-qt
+    prismlauncher
+    wineWow64Packages.stable
+    winetricks
 
     # Communication
     vesktop
