@@ -17,6 +17,9 @@ binds {
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
+    // Overview
+    Mod+O repeat=false { toggle-overview; }
+
     // Focus navigation
     Mod+Left  { focus-column-left; }
     Mod+Down  { focus-window-down; }
@@ -43,6 +46,9 @@ binds {
     Mod+Shift+F { maximize-column; }
     Mod+C { center-column; }
     Mod+W { toggle-window-floating; }
+    Mod+Shift+W { toggle-column-tabbed-display; }
+    Mod+Comma { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
 
     // Workspaces
     // Scratchpad: toggles focus to/from the named "scratch" workspace.
@@ -53,6 +59,15 @@ binds {
     Mod+3 { focus-workspace "3"; }
     Mod+4 { focus-workspace "4"; }
     Mod+5 { focus-workspace "5"; }
+
+    // Workspace traversal by position
+    Mod+U { focus-workspace-down; }
+    Mod+I { focus-workspace-up; }
+    Mod+Ctrl+U { move-column-to-workspace-down; }
+    Mod+Ctrl+I { move-column-to-workspace-up; }
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+
     Mod+Shift+1 { move-column-to-workspace "1"; }
     Mod+Shift+2 { move-column-to-workspace "2"; }
     Mod+Shift+3 { move-column-to-workspace "3"; }
