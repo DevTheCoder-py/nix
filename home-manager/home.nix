@@ -34,6 +34,9 @@ in
   # ---------------------------------------------------------------------------
   programs.fish.enable = true;
 
+  # `z`/`zi` only; `cd` stays the builtin.
+  programs.zoxide.enable = true;
+
   programs.kitty = {
     enable = true;
     font = {
