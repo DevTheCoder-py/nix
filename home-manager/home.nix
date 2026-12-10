@@ -69,6 +69,15 @@ in
     playerctl
     niri-scratchpad
 
+    # Terminal & shell utilities
+    neovim
+    ripgrep
+    fd
+    btop
+
+    # Browser
+    firefox
+
     # Fonts
     nerd-fonts.jetbrains-mono
     noto-fonts
